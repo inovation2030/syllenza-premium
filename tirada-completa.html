@@ -2647,7 +2647,7 @@ function sylPagoStripe(url){
 function sylPagoPintarMetodo(){
   var cur=sylPagoCur();
   var pm=$("pago-mp"),ps=$("pago-stripe-live");
-  if(pm)pm.classList.toggle("hidden",cur!=="MXN");
+  if(pm)pm.classList.remove("hidden");
   if(ps)ps.classList.toggle("hidden",cur==="MXN");
   try{sylPagoPintarOpcion();}catch(e){}
 }
