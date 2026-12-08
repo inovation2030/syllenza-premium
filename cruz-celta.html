@@ -4674,20 +4674,34 @@ function convertPrices(s){
     return "€"+(mxn*I18N.rate.EUR).toFixed(2)+" EUR";
   });
 }
+/* SYL_I18N_KEYS_ORDEN · Las claves se reemplazan de la más larga a la más
+   corta: una clave genérica corta ("arcanos", " de ") no debe corromper una
+   frase larga del diccionario ("Los arcanos menores dominan tu tirada: ...")
+   antes de que la frase pueda coincidir. Sin esto, en EN la frase quedaba
+   en español como "Los arcana menores..." (y "punto of partida", etc.).
+   La lista se cachea y se recalcula solo si cambia el número de claves. */
+var _sylI18nKeysCache={en:null,de:null};
+function _sylI18nKeys(dict,lang){
+  var c=_sylI18nKeysCache[lang],n=Object.keys(dict).length;
+  if(c&&c.n===n)return c.keys;
+  var keys=Object.keys(dict).sort(function(a,b){return b.length-a.length;});
+  _sylI18nKeysCache[lang]={n:n,keys:keys};
+  return keys;
+}
 function translateNodeText(s){
   if(I18N.lang==="de"){
     var t=s.trim();
     if(T_DE[t])return s.replace(t,T_DE[t]);
-    var out=convertPrices(s),k;
-    for(k in UI_SUB_DE){if(out.indexOf(k)>=0)out=out.split(k).join(UI_SUB_DE[k]);}
+    var out=convertPrices(s),ks=_sylI18nKeys(UI_SUB_DE,"de"),i,k;
+    for(i=0;i<ks.length;i++){k=ks[i];if(out.indexOf(k)>=0)out=out.split(k).join(UI_SUB_DE[k]);}
     if(out!==s){out=out.replace(/\bmás\b/g,"mehr").replace(/\ben total\b/g,"insgesamt");}
     return out;
   }
   if(I18N.lang==="en"){
     var t=s.trim();
     if(T[t])return s.replace(t,T[t]);
-    var out=convertPrices(s),k;
-    for(k in UI_SUB){if(out.indexOf(k)>=0)out=out.split(k).join(UI_SUB[k]);}
+    var out=convertPrices(s),ks=_sylI18nKeys(UI_SUB,"en"),i,k;
+    for(i=0;i<ks.length;i++){k=ks[i];if(out.indexOf(k)>=0)out=out.split(k).join(UI_SUB[k]);}
     if(out!==s){out=out.replace(/\bmás\b/g,"more").replace(/\ben total\b/g,"in total");}
     return out;
   }
