@@ -1234,6 +1234,44 @@ body.syl-cosmico .cosmic-picker.active{display:block}
 </style>
 
 
+
+<style id="syl-deal-css">
+/* SYL_DEAL_ALL · hechicera repartiendo antes de escoger (2026-12-11) */
+.syl-deal{display:none;width:100%}
+[data-syl-deal-host].syl-dealing .syl-deal,[data-syl-deal-host].syl-deal-visible .syl-deal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;flex:0 0 auto}
+[data-syl-deal-host].syl-dealing .syl-deal{min-height:min(72dvh,640px);padding:10px 0}
+[data-syl-deal-host].syl-deal-visible .syl-deal{min-height:0;padding:8px 0 2px}
+.syl-deal-text{font-family:"Cinzel Decorative","Cinzel",serif;font-weight:700;font-size:clamp(19px,3.4vw,26px);letter-spacing:.14em;text-align:center;color:var(--gold-pale,#fcda59);margin:0;text-shadow:1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+[data-syl-deal-host].syl-deal-visible .syl-deal-text{font-size:15px}
+.syl-deal-video{width:min(360px,84vw);aspect-ratio:9/16;max-height:min(560px,68dvh);object-fit:cover;border-radius:14px;border:2px solid var(--gold,#fca611);box-shadow:0 14px 30px rgba(0,0,0,.7),0 0 26px rgba(252,166,17,.25);display:block;background:#050307}
+[data-syl-deal-host].syl-deal-visible .syl-deal-video{width:min(128px,34vw);max-height:228px}
+.syl-deal-fallback{display:none}
+.syl-deal-fallback.on{display:flex;flex-direction:column;align-items:center;gap:16px}
+[data-syl-deal-host].syl-deal-visible .syl-deal-fallback.on{transform:scale(.62);margin:-34px 0}
+.syl-deal-deck{width:74px;aspect-ratio:2/3.1;animation:syl-deal-deck .9s ease-in-out}
+.syl-deal-deck img,.syl-deal-card img{width:100%;height:100%;object-fit:cover;border-radius:10px;border:2px solid var(--gold,#fca611);box-shadow:0 14px 30px rgba(0,0,0,.7),0 0 22px rgba(252,166,17,.25);display:block}
+@keyframes syl-deal-deck{0%{transform:rotate(0)}20%{transform:rotate(-2.5deg) translateX(-3px)}40%{transform:rotate(2.5deg) translateX(3px)}60%{transform:rotate(-1.5deg) translateX(2px)}100%{transform:rotate(0)}}
+.syl-deal-row{display:flex;justify-content:center;align-items:flex-end}
+.syl-deal-card{width:clamp(52px,11vw,84px);aspect-ratio:2/3.1;margin:0 -9px;transform-origin:50% 88%;opacity:0;animation:syl-deal-in .5s ease-out both;animation-delay:calc(var(--i)*.32s + .3s)}
+.syl-deal-card:nth-child(1){--rot:-14deg}.syl-deal-card:nth-child(2){--rot:-9deg}.syl-deal-card:nth-child(3){--rot:-4deg}.syl-deal-card:nth-child(4){--rot:0deg}.syl-deal-card:nth-child(5){--rot:4deg}.syl-deal-card:nth-child(6){--rot:9deg}.syl-deal-card:nth-child(7){--rot:14deg}
+@keyframes syl-deal-in{from{transform:translate(-46px,-130px) rotate(-18deg) scale(.55);opacity:0}to{transform:translate(0,0) rotate(var(--rot,0deg)) scale(1);opacity:1}}
+.syl-deal-actions{display:none;justify-content:center;margin:8px 0 14px}
+[data-syl-deal-host].syl-deal-visible .syl-deal-actions{display:flex}
+[data-syl-deal-host].syl-dealing [data-deal-hide]{display:none!important}
+[data-syl-deal-host].syl-dealing .fan-title,[data-syl-deal-host].syl-dealing #fan-pick,[data-syl-deal-host].syl-dealing .cosmic-picker,[data-syl-deal-host].syl-dealing #syl-carrusel,[data-syl-deal-host].syl-dealing .car-wrap,[data-syl-deal-host].syl-dealing .car-hint,[data-syl-deal-host].syl-dealing .btn-row{display:none!important}
+/* Selector a pantalla completa: flujo vertical con scroll, sin solapes.
+   El padding inferior deja sitio al narrador y al botón de WhatsApp. */
+body.syl-fan-full #view-pick{justify-content:flex-start;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-top:18px;padding-bottom:132px}
+body.syl-fan-full #view-pick .fan-menu{flex:0 0 auto}
+body.syl-fan-full #view-pick .cosmic-picker{flex:0 0 auto;width:min(100%,980px);margin-top:8px}
+body.syl-fan-full #view-pick .picker-track{height:clamp(300px,46dvh,460px)}
+body.syl-fan-full #view-pick .picker-controls{flex-wrap:wrap}
+body.syl-fan-full #view-pick .picker-controls .btn{flex:1 1 150px;min-width:0;max-width:260px}
+body.syl-fan-full #view-pick .btn-row{flex:0 0 auto;flex-wrap:wrap;width:min(100%,980px)}
+body.syl-fan-full #view-pick .btn-row .btn{flex:1 1 180px;min-width:0;max-width:340px}
+@media(max-width:620px){body.syl-fan-full #view-pick .picker-track{height:min(48dvh,420px)}[data-syl-deal-host].syl-dealing .syl-deal{min-height:min(68dvh,560px)}}
+@media (prefers-reduced-motion: reduce){.syl-deal-deck,.syl-deal-card{animation:none!important}.syl-deal-card{opacity:1}}
+</style>
 </head>
 <body>
 <div class="wrap" id="top">
@@ -1439,7 +1477,7 @@ body.syl-cosmico .cosmic-picker.active{display:block}
 
   <!-- ============ VISTA 2B: OPCIONES (foto 2) + ABANICO (foto 3) ============ -->
   
-<section class="panel hidden" id="view-pick"><nav class="fan-menu" aria-label="Menú"><div class="syl-menu-view"><div class="syl-menu-track"><div class="syl-menu-set"><a href="index.html">⌂ Inicio</a><a href="experiencias.html">✦ Elige tu experiencia</a><a href="carta-del-dia.html">☀️ Carta del Día</a><a href="pasado-presente-futuro.html" class="on">☾ 3 Cartas</a><a href="tirada-completa.html">✧ Tirada Completa</a><a href="cruz-celta.html">✥ Cruz Celta</a><a href="vidas-pasadas.html">✦ Vidas Pasadas</a><a href="horoscopos.html">☾ Horóscopo del Día</a><a href="runa-celta.html">ᚱ Runa del Día</a><a href="numerologia.html">🔢 Numerología</a><a href="compatibilidad.html">💕 Compatibilidad</a><a href="contacto.html">✉ Contacto</a><a href="tarjetas-regalo.html">🎁 Syllenza Pass</a><a href="mi-cuenta.html">👤 Mi cuenta</a></div><div class="syl-menu-set" aria-hidden="true"><a tabindex="-1" href="index.html">⌂ Inicio</a><a tabindex="-1" href="experiencias.html">✦ Elige tu experiencia</a><a tabindex="-1" href="carta-del-dia.html">☀️ Carta del Día</a><a tabindex="-1" href="pasado-presente-futuro.html" class="on">☾ 3 Cartas</a><a tabindex="-1" href="tirada-completa.html">✧ Tirada Completa</a><a tabindex="-1" href="cruz-celta.html">✥ Cruz Celta</a><a tabindex="-1" href="vidas-pasadas.html">✦ Vidas Pasadas</a><a tabindex="-1" href="horoscopos.html">☾ Horóscopo del Día</a><a tabindex="-1" href="runa-celta.html">ᚱ Runa del Día</a><a tabindex="-1" href="numerologia.html">🔢 Numerología</a><a tabindex="-1" href="compatibilidad.html">💕 Compatibilidad</a><a tabindex="-1" href="contacto.html">✉ Contacto</a><a tabindex="-1" href="tarjetas-regalo.html">🎁 Syllenza Pass</a><a tabindex="-1" href="mi-cuenta.html">👤 Mi cuenta</a></div></div></div></nav>
+<section class="panel hidden" id="view-pick" data-syl-deal-host><nav class="fan-menu" aria-label="Menú"><div class="syl-menu-view"><div class="syl-menu-track"><div class="syl-menu-set"><a href="index.html">⌂ Inicio</a><a href="experiencias.html">✦ Elige tu experiencia</a><a href="carta-del-dia.html">☀️ Carta del Día</a><a href="pasado-presente-futuro.html" class="on">☾ 3 Cartas</a><a href="tirada-completa.html">✧ Tirada Completa</a><a href="cruz-celta.html">✥ Cruz Celta</a><a href="vidas-pasadas.html">✦ Vidas Pasadas</a><a href="horoscopos.html">☾ Horóscopo del Día</a><a href="runa-celta.html">ᚱ Runa del Día</a><a href="numerologia.html">🔢 Numerología</a><a href="compatibilidad.html">💕 Compatibilidad</a><a href="contacto.html">✉ Contacto</a><a href="tarjetas-regalo.html">🎁 Syllenza Pass</a><a href="mi-cuenta.html">👤 Mi cuenta</a></div><div class="syl-menu-set" aria-hidden="true"><a tabindex="-1" href="index.html">⌂ Inicio</a><a tabindex="-1" href="experiencias.html">✦ Elige tu experiencia</a><a tabindex="-1" href="carta-del-dia.html">☀️ Carta del Día</a><a tabindex="-1" href="pasado-presente-futuro.html" class="on">☾ 3 Cartas</a><a tabindex="-1" href="tirada-completa.html">✧ Tirada Completa</a><a tabindex="-1" href="cruz-celta.html">✥ Cruz Celta</a><a tabindex="-1" href="vidas-pasadas.html">✦ Vidas Pasadas</a><a tabindex="-1" href="horoscopos.html">☾ Horóscopo del Día</a><a tabindex="-1" href="runa-celta.html">ᚱ Runa del Día</a><a tabindex="-1" href="numerologia.html">🔢 Numerología</a><a tabindex="-1" href="compatibilidad.html">💕 Compatibilidad</a><a tabindex="-1" href="contacto.html">✉ Contacto</a><a tabindex="-1" href="tarjetas-regalo.html">🎁 Syllenza Pass</a><a tabindex="-1" href="mi-cuenta.html">👤 Mi cuenta</a></div></div></div></nav>
     <p class="pick-eyebrow">✦ SYLLENZA ✦</p>
     <h2 id="pick-title">Pasado ✦ Presente ✦ Futuro</h2>
     <p class="sub" id="pick-sub">Tres cartas, un mismo camino. Descubre la energía que te rodea y lo que viene.</p>
@@ -1451,6 +1489,23 @@ body.syl-cosmico .cosmic-picker.active{display:block}
     </div>
     <p class="foto2-orn" aria-hidden="true">☾ ☾ ☾&nbsp;&nbsp;✦&nbsp;&nbsp;☽ ☽ ☽</p>
     <h3 class="fan-title">Selecciona tu carta</h3>
+    <!-- SYL_DEAL · la hechicera baraja y reparte en VIDEO REAL antes de elegir -->
+    <div class="syl-deal" id="syl-deal">
+      <p class="syl-deal-text">✦ Syllenza reparte tus cartas ✦</p>
+      <video class="syl-deal-video" id="syl-deal-video" src="assets/hechicera-baraja.mp4?v=2" muted playsinline preload="auto" aria-label="Syllenza baraja y reparte tus cartas"></video>
+      <div class="syl-deal-fallback" id="syl-deal-fallback">
+        <div class="syl-deal-deck"><img src="assets/reverso.webp" alt=""></div>
+        <div class="syl-deal-row">
+          <span class="syl-deal-card" style="--i:0"><img src="assets/reverso.webp" alt=""></span>
+          <span class="syl-deal-card" style="--i:1"><img src="assets/reverso.webp" alt=""></span>
+          <span class="syl-deal-card" style="--i:2"><img src="assets/reverso.webp" alt=""></span>
+          <span class="syl-deal-card" style="--i:3"><img src="assets/reverso.webp" alt=""></span>
+          <span class="syl-deal-card" style="--i:4"><img src="assets/reverso.webp" alt=""></span>
+          <span class="syl-deal-card" style="--i:5"><img src="assets/reverso.webp" alt=""></span>
+          <span class="syl-deal-card" style="--i:6"><img src="assets/reverso.webp" alt=""></span>
+        </div>
+      </div>
+    </div>
     <div class="fan-pick" id="fan-pick" role="group" aria-label="Abanico de cartas boca abajo"></div>
 <section class="cosmic-picker" id="cosmic-picker" aria-label="Selector animado de cartas">
       <h3>ELIGE TUS CARTAS</h3>
@@ -1493,8 +1548,8 @@ body.syl-cosmico .cosmic-picker.active{display:block}
     <div class="btn-row">
       <button class="btn btn-pink btn-getcard" id="btn-pick-draw" type="button">GET A CARD</button>
       <button class="btn btn-ghost" id="btn-pick-back" type="button">↺ Nuevas cartas</button>
-    </div>
-  <a class="syl-wa-btn-pick" href="https://wa.me/message/G76BWHN2D5REP1" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></section>
+      <button class="btn btn-gold" id="btn-deal-replay" type="button">✦ Ver a Syllenza repartir ✦</button>
+    </div></section>
 
   <!-- ============ VISTA 3: TIRADA 22 + RESULTADO ============ -->
   <section class="panel hidden" id="view-result">
@@ -3202,6 +3257,7 @@ function enterPick(){
   var bd=$("btn-pick-draw");if(bd)bd.disabled=false;
   if(sc)sc.disabled=false;
   show("view-pick");
+  if(!state._dealShown){state._dealShown=true;try{sylDealPlay();}catch(e){}}
 }
 function pickOne(fanIdx){
   if(!state._pickPool||!state._picked){toast("Primero completa tus datos y baraja.");return;}
@@ -3295,7 +3351,53 @@ function quickDraw(){
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function assetsBase(){try{return new URL("assets/",document.baseURI).href;}catch(e){return "assets/";}}
 var RESULT_CSS=":root{--bg:#04060f;--panel:#0a1330;--panel2:#060b1e;--ink:#f3ead3;--muted:#b3a687;--line:#6b4a12;--gold:#fca611;--gold-2:#fbc642;--gold-pale:#fcda59;--gold-soft:#2a1703;--font-display:'Cinzel Decorative','Cinzel','Marcellus',serif;--font-serif:'Cormorant Garamond',Georgia,serif;--font-sans:'Cormorant Garamond',Georgia,serif}*{box-sizing:border-box}body{margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;background:var(--bg);color:var(--ink);background-image:radial-gradient(ellipse 62% 30% at 50% -6%,rgba(252,166,17,.15),transparent 70%)}.wrap{max-width:1180px;margin:0 auto;padding:34px 20px 64px}.rhead{text-align:center;background:linear-gradient(180deg,#12245c,#0e0c15);border:2px solid var(--gold);outline:1px solid rgba(252,166,17,.35);outline-offset:6px;border-radius:24px;padding:48px 30px;box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 50px rgba(252,166,17,.15)}.badge{display:inline-block;background:transparent;border:1px solid var(--gold);color:var(--gold-2);font-weight:600;font-size: 16.8px;padding:9px 16px;border-radius:999px;letter-spacing:2.5px;text-transform:uppercase}h1{font-family:'Cinzel Decorative','Cinzel',serif;font-weight:700;margin:14px 0 4px;font-size: clamp(49px,7.7vw,72.1px);letter-spacing:.08em;background:linear-gradient(135deg,#fce26f,#fcb818 40%,#fc9510 70%,#fbc642);-webkit-background-clip:text;background-clip:text;color:transparent;filter:none;-webkit-text-stroke:1.5px #000;text-shadow:none}.who{font-family:'Cormorant Garamond',serif;color:var(--muted);margin:4px 0;line-height:1.6;font-size: 25.8px;font-weight:500}.who strong{color:var(--ink)}.natal{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.natal span{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size: 20.6px;color:var(--gold-2)}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:28px;margin-top:20px}.tcard{animation:cardIn .7s cubic-bezier(.2,.7,.3,1) both;border-radius:26px;padding:34px 18px 22px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(180deg,#0d1538 0%,#05070f 55%,#0a0a12 100%);border:3px solid var(--gold);outline:2px solid rgba(252,166,17,.55);outline-offset:5px;box-shadow:0 30px 70px rgba(0,0,0,.75),0 0 45px rgba(252,166,17,.18),inset 0 1px 0 rgba(255,243,196,.4),inset 0 0 45px rgba(252,166,17,.08)}.arc-num{position:relative;z-index:2;width:66px;height:46px;margin:0 auto -20px;background:radial-gradient(ellipse at 50% 30%,#1a1a26,#05060a 75%);border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.7),0 0 18px rgba(252,166,17,.35)}.arc-num span{font-family:'Cinzel Decorative','Cinzel',serif;font-weight:700;font-size: 28.3px;background:linear-gradient(135deg,#fce26f,#fcb818 40%,#fc9510 70%,#fbc642);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #000}.name-plate{margin-top:16px;background:linear-gradient(180deg,#0b0b14,#05060a);border:2px solid var(--gold);border-radius:14px;padding:12px 10px;box-shadow:inset 0 1px 0 rgba(255,243,196,.35)}.a-col{display:flex;flex-direction:column;align-items:center;gap:2px}.a-col .gly{font-size: 33.5px;line-height:1;color:var(--gold-2)}.a-col .a-name{font-family:'Cinzel Decorative','Cinzel',serif;font-weight:700;font-size: 19.3px;color:var(--gold-pale)}.a-col .a-lbl{font-size: 12.9px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted)}.tcard.major{border-color:var(--gold);background:linear-gradient(180deg,var(--gold-soft),var(--panel) 55%)}.tcard .pos{position:absolute;top:9px;left:11px;font-size: 16.1px;font-weight:600;color:var(--muted)}.tcard .name{font-family:'Cinzel Decorative','Cinzel',serif;font-weight:700;font-size: 30.9px;line-height:1.25;margin:0;min-height:54px;display:flex;align-items:center;justify-content:center;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(135deg,#fce26f,#fcb818 40%,#fc9510 70%,#fbc642);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #000}.tcard .roman{display:none}.orient{display:inline-block;font-size: 16.1px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-top:6px;border:1px solid}.orient.up{background:#221b08;color:var(--gold-2);border-color:var(--gold)}.orient.rev{background:#0a1330;color:var(--gold-2);border-color:var(--gold)}.tcard .meaning{font-family:'Cormorant Garamond',serif;font-size: 27px;color:var(--muted);line-height:1.5;margin-top:10px;font-weight:500} .consejo{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold-pale);line-height:1.5;margin-top:10px;font-weight:600;font-style:italic}.artbox{aspect-ratio:1/1;border-radius:16px;border:3px solid var(--gold);outline:1px solid rgba(252,166,17,.35);outline-offset:3px;box-shadow:0 20px 45px rgba(0,0,0,.6);overflow:hidden;position:relative;margin-top:10px;display:flex;align-items:center;justify-content:center}.sprite{width:100%;height:100%;background-repeat:no-repeat;background-size:400% 500%}.tcard.rev .artbox{transform:rotate(180deg)}.astro{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;background:linear-gradient(180deg,#0b0b14,#05060a);border:2px solid rgba(252,166,17,.55);border-radius:14px;padding:14px 8px;box-shadow:inset 0 1px 0 rgba(255,243,196,.25)}.astro .pl{color:var(--gold-2)}.astro .sg{color:var(--gold-pale)}.astro .el{color:var(--gold-2)}footer{margin-top:34px;text-align:center;color:var(--muted);font-size: 19.3px;line-height:1.7}.ad-banner{max-width:970px;margin:30px auto 6px;text-align:center}.ad-banner .ad-label{display:block;font-family:'Cinzel Decorative','Cinzel',serif;font-size: 14.1px;font-weight:700;letter-spacing:3.2px;text-transform:uppercase;color:var(--gold-2);margin-bottom:9px}.ad-banner .ad-box{position:relative;border:1px solid rgba(252,166,17,.6);outline:1px solid rgba(252,166,17,.28);outline-offset:4px;background:linear-gradient(180deg,rgba(18,36,92,.75),rgba(6,11,30,.9));border-radius:16px;padding:22px 14px;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:inset 0 0 0 1px rgba(255,243,196,.1),0 18px 40px rgba(0,0,0,.5)}.ad-banner.ad-filled .ad-box{padding:10px 12px;min-height:0}.ad-box .adsbygoogle{display:block;width:100%}.ad-fallback{display:block;font-family:'Cinzel Decorative','Cinzel',serif;font-size: 19.3px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#fbc642;text-shadow:1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}.ad-banner.ad-filled .ad-fallback{display:none}.entrega-block{background:linear-gradient(160deg,#101f4d,#060b1e 70%);border:1px solid var(--gold);border-radius:18px;padding:26px 24px;margin-top:26px}.entrega-block h3{font-family:'Cinzel Decorative','Cinzel',serif;color:var(--gold-pale);margin:0 0 10px}.entrega-block p{font-family:'Cormorant Garamond',serif;font-size: 25.8px;line-height:1.55;color:#eadfc0;margin:10px 0}.entrega-block p strong{color:var(--gold-2)}.entrega-opt{display:block;width:100%;text-align:left;font-family:'Cormorant Garamond',serif;color:var(--ink);background:#050a1e;border:1px solid #3c4a7d;border-radius:16px;padding:16px;margin:10px 0;cursor:pointer}.entrega-opt.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.entrega-opt b{font-family:'Cinzel Decorative','Cinzel',serif;color:var(--gold-pale);font-size:20.2px}.entrega-opt span{display:block;color:var(--muted);margin-top:4px}.entrega-opt .precio{color:var(--gold-2);font-weight:700}.entrega-block label{font-weight:600;font-size: 18.1px;letter-spacing:.09em;text-transform:uppercase;color:var(--gold-2);display:block;margin-top:14px}.entrega-block input{margin-top:8px;width:100%;font-size: 21.8px;color:var(--ink);background:#050a1e;border:1px solid #3c4a7d;border-radius:12px;padding:13px 14px}.entrega-ok{color:#fbc642;text-shadow:1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}.entrega-block button.guardar{font-family:'Cormorant Garamond',serif;font-weight:700;background:linear-gradient(135deg,#ffe98a,#fca611 55%,#fc830e);color:#171106;border:1px solid #f6e7b8;border-radius:999px;padding:14px 26px;cursor:pointer;margin-top:12px}.voice-btn{display:inline-block;font-family:'Cormorant Garamond',serif;font-weight:700;font-size: 20.6px;color:#171106;background:linear-gradient(135deg,#ffe98a,#fca611 55%,#fc830e);border:1px solid #f6e7b8;border-radius:999px;padding:14px 26px;cursor:pointer;margin-top:16px}@keyframes cardIn{from{opacity:0;transform:rotate(-18deg) translateY(18px) scale(.94)}to{opacity:1;transform:none}}.ad-banner ins.adsbygoogle[data-ad-status='unfilled']{display:none!important}.ad-box iframe{background:transparent!important}.ad-box{background:linear-gradient(180deg,#0a1330,#05070f);min-height:84px}.cards{perspective:1200px}.tcard{animation:cardIn .8s cubic-bezier(.2,.7,.3,1) both}.artbox img.face-new{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}.badge,.natal span,.a-col .a-name,.astro .pl,.astro .sg,.astro .el,.entrega-block h3,.entrega-opt b,.entrega-opt .precio,.entrega-block label,.entrega-block p strong,.ad-banner .ad-label,.orient{text-shadow:1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}";
-var LOADING_DOC="<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"color-scheme\" content=\"dark\"><title>Revelando tu Tirada Completa\u2026</title><style>body{margin:0;font-family:'Cormorant Garamond',serif;background:#04060f;color:#fcda59;text-shadow:1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px}h1{font-family:'Cinzel Decorative','Cinzel',serif;font-size: 32.2px;letter-spacing:.08em;font-weight:700}p{color:#b3a687;font-family:'Cormorant Garamond',serif;font-style:italic}</style></head><body><div><h1>\u2726 Revelando tu Tirada Completa\u2026</h1><p>Tu resultado aparecer\u00e1 en esta misma pesta\u00f1a en un momento.</p></div></body></html>";
+var LOADING_DOC="<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"color-scheme\" content=\"dark\"><title>Revelando tu Tirada Completa\u2026</title><style>body{margin:0;font-family:'Cormorant Garamond',serif;background:#04060f;color:#fcda59;text-shadow:1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px}h1{font-family:'Cinzel Decorative','Cinzel',serif;font-size: 32.2px;letter-spacing:.08em;font-weight:700}p{color:#b3a687;font-family:'Cormorant Garamond',serif;font-style:italic}</style></head><body><div><h1>\u2726 Revelando tu Tirada Completa\u2026</h1><p>Tu resultado aparecer\u00e1 en esta misma pesta\u00f1a en un momento.</p></div>
+<script id="syl-deal-js">
+/* SYL_DEAL_ALL · la hechicera reparte antes de escoger en cada tirada.
+   Grande al entrar a la selección; al terminar queda compacta arriba
+   del selector. El botón dorado la repite. No toca la elección. */
+(function(){
+  var host=document.querySelector("[data-syl-deal-host]");
+  if(!host)return;
+  var deal=host.querySelector(".syl-deal"),vid=host.querySelector(".syl-deal-video"),fb=host.querySelector(".syl-deal-fallback"),replay=host.querySelector("#btn-deal-replay");
+  if(!deal||!vid||!fb)return;
+  var shown=false,done=true,started=false,bad=false,t1=null,t3=null,t4=null;
+  function clearTimers(){[t1,t3,t4].forEach(function(t){if(t)clearTimeout(t);});t1=t3=t4=null;}
+  function finish(){if(done)return;done=true;clearTimers();host.classList.remove("syl-dealing");host.classList.add("syl-deal-visible");}
+  function fallback(){if(done)return;bad=true;fb.classList.add("on");vid.style.display="none";t1=setTimeout(finish,3100);}
+  function play(){
+    if(host.classList.contains("syl-dealing"))return;
+    shown=true;done=false;started=false;clearTimers();
+    host.classList.remove("syl-deal-visible");host.classList.add("syl-dealing");
+    try{if(host.id==="view-pick")host.scrollTop=0;else deal.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}
+    if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){try{vid.pause();}catch(e){}finish();return;}
+    if(bad){fallback();return;}
+    fb.classList.remove("on");vid.style.display="block";
+    vid.onended=function(){finish();};
+    vid.onerror=function(){fallback();};
+    vid.onplaying=function(){started=true;if(t3)clearTimeout(t3);};
+    try{vid.load();}catch(e){}
+    try{vid.currentTime=0;}catch(e){}
+    var p=null;try{p=vid.play();}catch(e){p=null;}
+    if(p&&p.catch)p.catch(function(){fallback();});
+    t3=setTimeout(function(){if(!started&&!done)fallback();},10000);
+    t4=setTimeout(function(){if(!done)finish();},25000);
+  }
+  window.sylDealPlay=play;
+  if(replay)replay.addEventListener("click",function(){play();});
+  function hostVisible(){var r=host.getBoundingClientRect(),cs=window.getComputedStyle(host);return cs.display!=="none"&&cs.visibility!=="hidden"&&r.height>0&&r.bottom>0&&r.top<window.innerHeight;}
+  function maybe(){if(!shown&&hostVisible())play();}
+  var auto=host.getAttribute("data-deal-auto");
+  if(auto==="visible"){
+    if(window.MutationObserver)new MutationObserver(maybe).observe(host,{attributes:true,attributeFilter:["class","style"]});
+    setTimeout(maybe,0);
+  }else if(auto==="intersect"){
+    if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if(es[i].isIntersecting&&!shown){play();io.disconnect();}}},{threshold:.12});io.observe(host);}
+    else setTimeout(maybe,0);
+  }
+})();
+</script>
+</body></html>";
 function resultDoc(){
   ART_BASE=assetsBase();
   var cards=state.draw.map(function(c,i){return cardHTML(c,i,true);}).join("");

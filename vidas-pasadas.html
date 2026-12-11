@@ -1259,6 +1259,44 @@ body.syl-cosmico .cosmic-picker.active{display:block}
 @media(max-width:620px){.vidas-pile{width:min(30vw,150px);flex-basis:150px}.vidas-pile .vidas-num{width:44px;height:44px;font-size:22px;top:-13px}}
 </style>
 
+
+<style id="syl-deal-css">
+/* SYL_DEAL_ALL · hechicera repartiendo antes de escoger (2026-12-11) */
+.syl-deal{display:none;width:100%}
+[data-syl-deal-host].syl-dealing .syl-deal,[data-syl-deal-host].syl-deal-visible .syl-deal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;flex:0 0 auto}
+[data-syl-deal-host].syl-dealing .syl-deal{min-height:min(72dvh,640px);padding:10px 0}
+[data-syl-deal-host].syl-deal-visible .syl-deal{min-height:0;padding:8px 0 2px}
+.syl-deal-text{font-family:"Cinzel Decorative","Cinzel",serif;font-weight:700;font-size:clamp(19px,3.4vw,26px);letter-spacing:.14em;text-align:center;color:var(--gold-pale,#fcda59);margin:0;text-shadow:1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+[data-syl-deal-host].syl-deal-visible .syl-deal-text{font-size:15px}
+.syl-deal-video{width:min(360px,84vw);aspect-ratio:9/16;max-height:min(560px,68dvh);object-fit:cover;border-radius:14px;border:2px solid var(--gold,#fca611);box-shadow:0 14px 30px rgba(0,0,0,.7),0 0 26px rgba(252,166,17,.25);display:block;background:#050307}
+[data-syl-deal-host].syl-deal-visible .syl-deal-video{width:min(128px,34vw);max-height:228px}
+.syl-deal-fallback{display:none}
+.syl-deal-fallback.on{display:flex;flex-direction:column;align-items:center;gap:16px}
+[data-syl-deal-host].syl-deal-visible .syl-deal-fallback.on{transform:scale(.62);margin:-34px 0}
+.syl-deal-deck{width:74px;aspect-ratio:2/3.1;animation:syl-deal-deck .9s ease-in-out}
+.syl-deal-deck img,.syl-deal-card img{width:100%;height:100%;object-fit:cover;border-radius:10px;border:2px solid var(--gold,#fca611);box-shadow:0 14px 30px rgba(0,0,0,.7),0 0 22px rgba(252,166,17,.25);display:block}
+@keyframes syl-deal-deck{0%{transform:rotate(0)}20%{transform:rotate(-2.5deg) translateX(-3px)}40%{transform:rotate(2.5deg) translateX(3px)}60%{transform:rotate(-1.5deg) translateX(2px)}100%{transform:rotate(0)}}
+.syl-deal-row{display:flex;justify-content:center;align-items:flex-end}
+.syl-deal-card{width:clamp(52px,11vw,84px);aspect-ratio:2/3.1;margin:0 -9px;transform-origin:50% 88%;opacity:0;animation:syl-deal-in .5s ease-out both;animation-delay:calc(var(--i)*.32s + .3s)}
+.syl-deal-card:nth-child(1){--rot:-14deg}.syl-deal-card:nth-child(2){--rot:-9deg}.syl-deal-card:nth-child(3){--rot:-4deg}.syl-deal-card:nth-child(4){--rot:0deg}.syl-deal-card:nth-child(5){--rot:4deg}.syl-deal-card:nth-child(6){--rot:9deg}.syl-deal-card:nth-child(7){--rot:14deg}
+@keyframes syl-deal-in{from{transform:translate(-46px,-130px) rotate(-18deg) scale(.55);opacity:0}to{transform:translate(0,0) rotate(var(--rot,0deg)) scale(1);opacity:1}}
+.syl-deal-actions{display:none;justify-content:center;margin:8px 0 14px}
+[data-syl-deal-host].syl-deal-visible .syl-deal-actions{display:flex}
+[data-syl-deal-host].syl-dealing [data-deal-hide]{display:none!important}
+[data-syl-deal-host].syl-dealing .fan-title,[data-syl-deal-host].syl-dealing #fan-pick,[data-syl-deal-host].syl-dealing .cosmic-picker,[data-syl-deal-host].syl-dealing #syl-carrusel,[data-syl-deal-host].syl-dealing .car-wrap,[data-syl-deal-host].syl-dealing .car-hint,[data-syl-deal-host].syl-dealing .btn-row{display:none!important}
+/* Selector a pantalla completa: flujo vertical con scroll, sin solapes.
+   El padding inferior deja sitio al narrador y al botón de WhatsApp. */
+body.syl-fan-full #view-pick{justify-content:flex-start;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-top:18px;padding-bottom:132px}
+body.syl-fan-full #view-pick .fan-menu{flex:0 0 auto}
+body.syl-fan-full #view-pick .cosmic-picker{flex:0 0 auto;width:min(100%,980px);margin-top:8px}
+body.syl-fan-full #view-pick .picker-track{height:clamp(300px,46dvh,460px)}
+body.syl-fan-full #view-pick .picker-controls{flex-wrap:wrap}
+body.syl-fan-full #view-pick .picker-controls .btn{flex:1 1 150px;min-width:0;max-width:260px}
+body.syl-fan-full #view-pick .btn-row{flex:0 0 auto;flex-wrap:wrap;width:min(100%,980px)}
+body.syl-fan-full #view-pick .btn-row .btn{flex:1 1 180px;min-width:0;max-width:340px}
+@media(max-width:620px){body.syl-fan-full #view-pick .picker-track{height:min(48dvh,420px)}[data-syl-deal-host].syl-dealing .syl-deal{min-height:min(68dvh,560px)}}
+@media (prefers-reduced-motion: reduce){.syl-deal-deck,.syl-deal-card{animation:none!important}.syl-deal-card{opacity:1}}
+</style>
 </head>
 <body>
 <div class="wrap" id="top">
@@ -1357,17 +1395,35 @@ body.syl-cosmico .cosmic-picker.active{display:block}
 
 
   <!-- ============ VISTA 2: ELIGE 1, 2 O 3 ============ -->
-  <section class="panel hidden" id="view-pick">
+  <section class="panel hidden" id="view-pick" data-syl-deal-host data-deal-auto="visible">
     <p class="pick-eyebrow">✦ SYLLENZA ✦</p>
     <h2 id="vidas-pick-title">Elige tu pila</h2>
     <p class="sub">Respira. Piensa en quién pudiste ser. Elige el uno, el dos o el tres.</p>
-    <div class="vidas-piles">
+    <!-- SYL_DEAL · la hechicera baraja y reparte en VIDEO REAL antes de elegir -->
+    <div class="syl-deal" id="syl-deal">
+      <p class="syl-deal-text">✦ Syllenza reparte tus cartas ✦</p>
+      <video class="syl-deal-video" id="syl-deal-video" src="assets/hechicera-baraja.mp4?v=2" muted playsinline preload="auto" aria-label="Syllenza baraja y reparte tus cartas"></video>
+      <div class="syl-deal-fallback" id="syl-deal-fallback">
+        <div class="syl-deal-deck"><img src="assets/reverso.webp" alt=""></div>
+        <div class="syl-deal-row">
+          <span class="syl-deal-card" style="--i:0"><img src="assets/reverso.webp" alt=""></span>
+          <span class="syl-deal-card" style="--i:1"><img src="assets/reverso.webp" alt=""></span>
+          <span class="syl-deal-card" style="--i:2"><img src="assets/reverso.webp" alt=""></span>
+          <span class="syl-deal-card" style="--i:3"><img src="assets/reverso.webp" alt=""></span>
+          <span class="syl-deal-card" style="--i:4"><img src="assets/reverso.webp" alt=""></span>
+          <span class="syl-deal-card" style="--i:5"><img src="assets/reverso.webp" alt=""></span>
+          <span class="syl-deal-card" style="--i:6"><img src="assets/reverso.webp" alt=""></span>
+        </div>
+      </div>
+    </div>
+    <div class="syl-deal-actions"><button class="btn btn-gold" id="btn-deal-replay" type="button">✦ Ver a Syllenza repartir ✦</button></div>
+    <div class="vidas-piles" data-deal-hide>
       <button type="button" class="vidas-pile" data-vidas="sol"><span class="vidas-num">1</span><img src="assets/reverso.webp" alt="Pila 1, dorso de carta Syllenza"><span class="vidas-lbl">Primera pila</span></button>
       <button type="button" class="vidas-pile" data-vidas="luna"><span class="vidas-num">2</span><img src="assets/reverso.webp" alt="Pila 2, dorso de carta Syllenza"><span class="vidas-lbl">Segunda pila</span></button>
       <button type="button" class="vidas-pile" data-vidas="muerte"><span class="vidas-num">3</span><img src="assets/reverso.webp" alt="Pila 3, dorso de carta Syllenza"><span class="vidas-lbl">Tercera pila</span></button>
     </div>
-    <p class="pick-status" id="vidas-status">Toca una pila para elegirla</p>
-    <div class="btn-row" style="justify-content:center">
+    <p class="pick-status" id="vidas-status" data-deal-hide>Toca una pila para elegirla</p>
+    <div class="btn-row" style="justify-content:center" data-deal-hide>
       <button class="btn btn-gold" id="vidas-confirm" type="button" disabled>✦ Ver mi vida pasada</button>
     </div>
   </section>
@@ -2427,5 +2483,51 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 </script>
 
 <script src="assets/syl-player.js?v=57"></script>
+
+<script id="syl-deal-js">
+/* SYL_DEAL_ALL · la hechicera reparte antes de escoger en cada tirada.
+   Grande al entrar a la selección; al terminar queda compacta arriba
+   del selector. El botón dorado la repite. No toca la elección. */
+(function(){
+  var host=document.querySelector("[data-syl-deal-host]");
+  if(!host)return;
+  var deal=host.querySelector(".syl-deal"),vid=host.querySelector(".syl-deal-video"),fb=host.querySelector(".syl-deal-fallback"),replay=host.querySelector("#btn-deal-replay");
+  if(!deal||!vid||!fb)return;
+  var shown=false,done=true,started=false,bad=false,t1=null,t3=null,t4=null;
+  function clearTimers(){[t1,t3,t4].forEach(function(t){if(t)clearTimeout(t);});t1=t3=t4=null;}
+  function finish(){if(done)return;done=true;clearTimers();host.classList.remove("syl-dealing");host.classList.add("syl-deal-visible");}
+  function fallback(){if(done)return;bad=true;fb.classList.add("on");vid.style.display="none";t1=setTimeout(finish,3100);}
+  function play(){
+    if(host.classList.contains("syl-dealing"))return;
+    shown=true;done=false;started=false;clearTimers();
+    host.classList.remove("syl-deal-visible");host.classList.add("syl-dealing");
+    try{if(host.id==="view-pick")host.scrollTop=0;else deal.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}
+    if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){try{vid.pause();}catch(e){}finish();return;}
+    if(bad){fallback();return;}
+    fb.classList.remove("on");vid.style.display="block";
+    vid.onended=function(){finish();};
+    vid.onerror=function(){fallback();};
+    vid.onplaying=function(){started=true;if(t3)clearTimeout(t3);};
+    try{vid.load();}catch(e){}
+    try{vid.currentTime=0;}catch(e){}
+    var p=null;try{p=vid.play();}catch(e){p=null;}
+    if(p&&p.catch)p.catch(function(){fallback();});
+    t3=setTimeout(function(){if(!started&&!done)fallback();},10000);
+    t4=setTimeout(function(){if(!done)finish();},25000);
+  }
+  window.sylDealPlay=play;
+  if(replay)replay.addEventListener("click",function(){play();});
+  function hostVisible(){var r=host.getBoundingClientRect(),cs=window.getComputedStyle(host);return cs.display!=="none"&&cs.visibility!=="hidden"&&r.height>0&&r.bottom>0&&r.top<window.innerHeight;}
+  function maybe(){if(!shown&&hostVisible())play();}
+  var auto=host.getAttribute("data-deal-auto");
+  if(auto==="visible"){
+    if(window.MutationObserver)new MutationObserver(maybe).observe(host,{attributes:true,attributeFilter:["class","style"]});
+    setTimeout(maybe,0);
+  }else if(auto==="intersect"){
+    if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if(es[i].isIntersecting&&!shown){play();io.disconnect();}}},{threshold:.12});io.observe(host);}
+    else setTimeout(maybe,0);
+  }
+})();
+</script>
 </body>
 </html>

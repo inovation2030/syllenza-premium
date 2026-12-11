@@ -1246,6 +1246,44 @@ body.syl-cosmico .cosmic-picker.active{display:block}
 </style>
 
 
+
+<style id="syl-deal-css">
+/* SYL_DEAL_ALL · hechicera repartiendo antes de escoger (2026-12-11) */
+.syl-deal{display:none;width:100%}
+[data-syl-deal-host].syl-dealing .syl-deal,[data-syl-deal-host].syl-deal-visible .syl-deal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;flex:0 0 auto}
+[data-syl-deal-host].syl-dealing .syl-deal{min-height:min(72dvh,640px);padding:10px 0}
+[data-syl-deal-host].syl-deal-visible .syl-deal{min-height:0;padding:8px 0 2px}
+.syl-deal-text{font-family:"Cinzel Decorative","Cinzel",serif;font-weight:700;font-size:clamp(19px,3.4vw,26px);letter-spacing:.14em;text-align:center;color:var(--gold-pale,#fcda59);margin:0;text-shadow:1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+[data-syl-deal-host].syl-deal-visible .syl-deal-text{font-size:15px}
+.syl-deal-video{width:min(360px,84vw);aspect-ratio:9/16;max-height:min(560px,68dvh);object-fit:cover;border-radius:14px;border:2px solid var(--gold,#fca611);box-shadow:0 14px 30px rgba(0,0,0,.7),0 0 26px rgba(252,166,17,.25);display:block;background:#050307}
+[data-syl-deal-host].syl-deal-visible .syl-deal-video{width:min(128px,34vw);max-height:228px}
+.syl-deal-fallback{display:none}
+.syl-deal-fallback.on{display:flex;flex-direction:column;align-items:center;gap:16px}
+[data-syl-deal-host].syl-deal-visible .syl-deal-fallback.on{transform:scale(.62);margin:-34px 0}
+.syl-deal-deck{width:74px;aspect-ratio:2/3.1;animation:syl-deal-deck .9s ease-in-out}
+.syl-deal-deck img,.syl-deal-card img{width:100%;height:100%;object-fit:cover;border-radius:10px;border:2px solid var(--gold,#fca611);box-shadow:0 14px 30px rgba(0,0,0,.7),0 0 22px rgba(252,166,17,.25);display:block}
+@keyframes syl-deal-deck{0%{transform:rotate(0)}20%{transform:rotate(-2.5deg) translateX(-3px)}40%{transform:rotate(2.5deg) translateX(3px)}60%{transform:rotate(-1.5deg) translateX(2px)}100%{transform:rotate(0)}}
+.syl-deal-row{display:flex;justify-content:center;align-items:flex-end}
+.syl-deal-card{width:clamp(52px,11vw,84px);aspect-ratio:2/3.1;margin:0 -9px;transform-origin:50% 88%;opacity:0;animation:syl-deal-in .5s ease-out both;animation-delay:calc(var(--i)*.32s + .3s)}
+.syl-deal-card:nth-child(1){--rot:-14deg}.syl-deal-card:nth-child(2){--rot:-9deg}.syl-deal-card:nth-child(3){--rot:-4deg}.syl-deal-card:nth-child(4){--rot:0deg}.syl-deal-card:nth-child(5){--rot:4deg}.syl-deal-card:nth-child(6){--rot:9deg}.syl-deal-card:nth-child(7){--rot:14deg}
+@keyframes syl-deal-in{from{transform:translate(-46px,-130px) rotate(-18deg) scale(.55);opacity:0}to{transform:translate(0,0) rotate(var(--rot,0deg)) scale(1);opacity:1}}
+.syl-deal-actions{display:none;justify-content:center;margin:8px 0 14px}
+[data-syl-deal-host].syl-deal-visible .syl-deal-actions{display:flex}
+[data-syl-deal-host].syl-dealing [data-deal-hide]{display:none!important}
+[data-syl-deal-host].syl-dealing .fan-title,[data-syl-deal-host].syl-dealing #fan-pick,[data-syl-deal-host].syl-dealing .cosmic-picker,[data-syl-deal-host].syl-dealing #syl-carrusel,[data-syl-deal-host].syl-dealing .car-wrap,[data-syl-deal-host].syl-dealing .car-hint,[data-syl-deal-host].syl-dealing .btn-row{display:none!important}
+/* Selector a pantalla completa: flujo vertical con scroll, sin solapes.
+   El padding inferior deja sitio al narrador y al botón de WhatsApp. */
+body.syl-fan-full #view-pick{justify-content:flex-start;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-top:18px;padding-bottom:132px}
+body.syl-fan-full #view-pick .fan-menu{flex:0 0 auto}
+body.syl-fan-full #view-pick .cosmic-picker{flex:0 0 auto;width:min(100%,980px);margin-top:8px}
+body.syl-fan-full #view-pick .picker-track{height:clamp(300px,46dvh,460px)}
+body.syl-fan-full #view-pick .picker-controls{flex-wrap:wrap}
+body.syl-fan-full #view-pick .picker-controls .btn{flex:1 1 150px;min-width:0;max-width:260px}
+body.syl-fan-full #view-pick .btn-row{flex:0 0 auto;flex-wrap:wrap;width:min(100%,980px)}
+body.syl-fan-full #view-pick .btn-row .btn{flex:1 1 180px;min-width:0;max-width:340px}
+@media(max-width:620px){body.syl-fan-full #view-pick .picker-track{height:min(48dvh,420px)}[data-syl-deal-host].syl-dealing .syl-deal{min-height:min(68dvh,560px)}}
+@media (prefers-reduced-motion: reduce){.syl-deal-deck,.syl-deal-card{animation:none!important}.syl-deal-card{opacity:1}}
+</style>
 </head>
 <body>
 <div class="wrap" id="top">
@@ -1447,7 +1485,7 @@ body.syl-cosmico .cosmic-picker.active{display:block}
 
   <!-- ============ VISTA 2B: OPCIONES (foto 2) + ABANICO (foto 3) ============ -->
   
-<section class="panel hidden" id="view-pick"><nav class="fan-menu" aria-label="Menú"><div class="syl-menu-view"><div class="syl-menu-track"><div class="syl-menu-set"><a href="index.html">⌂ Inicio</a><a href="experiencias.html">✦ Elige tu experiencia</a><a href="carta-del-dia.html" class="on">☀️ Carta del Día</a><a href="pasado-presente-futuro.html">☾ 3 Cartas</a><a href="tirada-completa.html">✧ Tirada Completa</a><a href="cruz-celta.html">✥ Cruz Celta</a><a href="vidas-pasadas.html">✦ Vidas Pasadas</a><a href="horoscopos.html">☾ Horóscopo del Día</a><a href="runa-celta.html">ᚱ Runa del Día</a><a href="numerologia.html">🔢 Numerología</a><a href="compatibilidad.html">💕 Compatibilidad</a><a href="contacto.html">✉ Contacto</a><a href="tarjetas-regalo.html">🎁 Syllenza Pass</a><a href="mi-cuenta.html">👤 Mi cuenta</a></div><div class="syl-menu-set" aria-hidden="true"><a tabindex="-1" href="index.html">⌂ Inicio</a><a tabindex="-1" href="experiencias.html">✦ Elige tu experiencia</a><a tabindex="-1" href="carta-del-dia.html" class="on">☀️ Carta del Día</a><a tabindex="-1" href="pasado-presente-futuro.html">☾ 3 Cartas</a><a tabindex="-1" href="tirada-completa.html">✧ Tirada Completa</a><a tabindex="-1" href="cruz-celta.html">✥ Cruz Celta</a><a tabindex="-1" href="vidas-pasadas.html">✦ Vidas Pasadas</a><a tabindex="-1" href="horoscopos.html">☾ Horóscopo del Día</a><a tabindex="-1" href="runa-celta.html">ᚱ Runa del Día</a><a tabindex="-1" href="numerologia.html">🔢 Numerología</a><a tabindex="-1" href="compatibilidad.html">💕 Compatibilidad</a><a tabindex="-1" href="contacto.html">✉ Contacto</a><a tabindex="-1" href="tarjetas-regalo.html">🎁 Syllenza Pass</a><a tabindex="-1" href="mi-cuenta.html">👤 Mi cuenta</a></div></div></div></nav>
+<section class="panel hidden" id="view-pick" data-syl-deal-host><nav class="fan-menu" aria-label="Menú"><div class="syl-menu-view"><div class="syl-menu-track"><div class="syl-menu-set"><a href="index.html">⌂ Inicio</a><a href="experiencias.html">✦ Elige tu experiencia</a><a href="carta-del-dia.html" class="on">☀️ Carta del Día</a><a href="pasado-presente-futuro.html">☾ 3 Cartas</a><a href="tirada-completa.html">✧ Tirada Completa</a><a href="cruz-celta.html">✥ Cruz Celta</a><a href="vidas-pasadas.html">✦ Vidas Pasadas</a><a href="horoscopos.html">☾ Horóscopo del Día</a><a href="runa-celta.html">ᚱ Runa del Día</a><a href="numerologia.html">🔢 Numerología</a><a href="compatibilidad.html">💕 Compatibilidad</a><a href="contacto.html">✉ Contacto</a><a href="tarjetas-regalo.html">🎁 Syllenza Pass</a><a href="mi-cuenta.html">👤 Mi cuenta</a></div><div class="syl-menu-set" aria-hidden="true"><a tabindex="-1" href="index.html">⌂ Inicio</a><a tabindex="-1" href="experiencias.html">✦ Elige tu experiencia</a><a tabindex="-1" href="carta-del-dia.html" class="on">☀️ Carta del Día</a><a tabindex="-1" href="pasado-presente-futuro.html">☾ 3 Cartas</a><a tabindex="-1" href="tirada-completa.html">✧ Tirada Completa</a><a tabindex="-1" href="cruz-celta.html">✥ Cruz Celta</a><a tabindex="-1" href="vidas-pasadas.html">✦ Vidas Pasadas</a><a tabindex="-1" href="horoscopos.html">☾ Horóscopo del Día</a><a tabindex="-1" href="runa-celta.html">ᚱ Runa del Día</a><a tabindex="-1" href="numerologia.html">🔢 Numerología</a><a tabindex="-1" href="compatibilidad.html">💕 Compatibilidad</a><a tabindex="-1" href="contacto.html">✉ Contacto</a><a tabindex="-1" href="tarjetas-regalo.html">🎁 Syllenza Pass</a><a tabindex="-1" href="mi-cuenta.html">👤 Mi cuenta</a></div></div></div></nav>
     <p class="pick-eyebrow">✦ SYLLENZA ✦</p>
     <h2 id="pick-title">Carta del día</h2>
     <p class="sub" id="pick-sub">Una guía para hoy. La energía del universo te revela un mensaje especial.</p>
@@ -1514,6 +1552,7 @@ body.syl-cosmico .cosmic-picker.active{display:block}
       <button class="btn btn-ghost" id="btn-pick-back" type="button">↺ Nuevas cartas</button>
       <button class="btn btn-gold" id="btn-deal-replay" type="button">✦ Ver a Syllenza repartir ✦</button>
     </div>
+  </section>
 
   <!-- ============ VISTA 3: TIRADA 22 + RESULTADO ============ -->
   <section class="panel hidden" id="view-result">
@@ -3002,7 +3041,7 @@ function enterPick(){
    el reparto SIEMPRE se vea. No toca la elección ni el mazo. */
 function sylDealPlay(){
   try{
-    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){try{var _rv=$("view-pick");if(_rv){_rv.classList.remove("syl-dealing");_rv.classList.add("syl-deal-visible");}}catch(e){}return;}
     var v=$("view-pick");if(!v)return;
     if(v.classList.contains("syl-dealing"))return;
     if(window._sylDealT1)clearTimeout(window._sylDealT1);
