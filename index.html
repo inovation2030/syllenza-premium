@@ -1121,6 +1121,26 @@ body.syl-fan-full .syl-bot-btn,body.syl-fan-full .syl-bot,body.syl-cruz-full .sy
 .syl-menu-set{display:flex;align-items:center;gap:2px;white-space:nowrap;flex:0 0 auto}
 @keyframes syl-menu-marquee{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 /* SYL_MENU_SCROLL · el menu se desliza solo y tambien a mano */
+
+/* SYL-CARRUSEL · carrusel de secciones en la portada, como el de Inovation Store (auto 4 s, flechas, puntos, swipe, clic) */
+.syl-carrusel{max-width:640px;margin:34px auto 8px;padding:0 12px;box-sizing:border-box}
+.syl-carrusel h2{font-family:"Cinzel Decorative","Cinzel",serif;font-weight:700;font-size:clamp(24px,4.5vw,30px);letter-spacing:.06em;text-align:center;color:var(--gold-pale,#fcda59);margin:0 0 12px;text-shadow:1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+.syl-car-view{position:relative;overflow:hidden;border-radius:14px;border:2px solid var(--gold,#fca611);outline:1px solid rgba(252,166,17,.4);outline-offset:4px;background:#05070f;box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 26px rgba(252,166,17,.18)}
+.syl-car-track{display:flex;transition:transform .5s ease}
+.syl-car-slide{flex:0 0 100%;min-width:0;cursor:pointer}
+.syl-car-slide img{width:100%;height:240px;object-fit:cover;object-position:center 20%;display:block}
+.syl-car-slide .body{padding:14px 16px 18px;text-align:center}
+.syl-car-slide h3{font-family:"Cinzel Decorative","Cinzel",serif;font-weight:700;font-size:22px;margin:0 0 4px;color:var(--gold-pale,#fcda59);text-shadow:1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+.syl-car-slide p{margin:0 0 12px;color:#d8cba6;font-size:18px;line-height:1.5}
+.syl-car-slide .btn{display:inline-block;text-decoration:none;padding:12px 30px}
+.syl-car-arrow{position:absolute;top:120px;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid var(--gold,#fca611);background:rgba(5,7,15,.85);color:var(--gold-2,#fbc642);font-family:"Cinzel Decorative","Cinzel",serif;font-size:24px;line-height:1;cursor:pointer;z-index:2}
+.syl-car-prev{left:8px}
+.syl-car-next{right:8px}
+.syl-car-dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.syl-car-dots button{width:10px;height:10px;border-radius:50%;border:1px solid var(--gold,#fca611);background:transparent;padding:0;cursor:pointer}
+.syl-car-dots button.on{background:var(--gold,#fca611)}
+@media(max-width:620px){.syl-car-slide img{height:200px}.syl-car-arrow{top:100px}}
+@media (prefers-reduced-motion: reduce){.syl-car-track{transition:none}}
 </style>
 
 
@@ -1173,6 +1193,7 @@ body.syl-fan-full .syl-bot-btn,body.syl-fan-full .syl-bot,body.syl-cruz-full .sy
 </nav>
     <div class="hero-illus" aria-hidden="true"><figure class="hi-left"><img src="assets/hero-joven.webp" alt="" decoding="async"></figure><div class="hi-mid"><span class="hi-ring">✦</span><span class="hi-moons">☾ ☽</span></div><figure class="hi-right"><img src="assets/hero-libro.webp" alt="" decoding="async"></figure></div>
   </header>
+
     
 
 
@@ -1187,6 +1208,21 @@ body.syl-fan-full .syl-bot-btn,body.syl-fan-full .syl-bot,body.syl-cruz-full .sy
     </div>
   </div>
   <!-- ▲▲▲ FIN BANNER ADSENSE · ARRIBA ▲▲▲ -->
+  <!-- SYL-CARRUSEL · carrusel de secciones en la portada, como el de Inovation Store -->
+  <section class="syl-carrusel" id="syl-carrusel" aria-label="Explora Syllenza">
+    <h2>✦ Explora Syllenza ✦</h2>
+    <div class="syl-car-view"><div class="syl-car-track">
+      <div class="syl-car-slide"><img src="assets/luna-18.webp" alt="Frecuencias" loading="lazy"><div class="body"><h3>🎵 Frecuencias</h3><p>Frecuencias para escuchar, relajarte y concentrarte.</p><a class="btn btn-gold" href="frecuencias.html">Entrar</a></div></div>
+      <div class="syl-car-slide"><img src="assets/altar.webp" alt="Runa del Día" loading="lazy"><div class="body"><h3>ᚱ Runa del Día</h3><p>Tu runa personal de hoy, con su mensaje para ti.</p><a class="btn btn-gold" href="runa-celta.html">Entrar</a></div></div>
+      <div class="syl-car-slide"><img src="assets/hero-libro.webp" alt="Mudras" loading="lazy"><div class="body"><h3>🙏 Mudras</h3><p>Gestos con las manos para equilibrar tu energía.</p><a class="btn btn-gold" href="mudras.html">Entrar</a></div></div>
+      <div class="syl-car-slide"><img src="assets/mago-1.webp" alt="Numerología" loading="lazy"><div class="body"><h3>🔢 Numerología</h3><p>Tu número del día y lo que dice de tu momento.</p><a class="btn btn-gold" href="numerologia.html">Entrar</a></div></div>
+      <div class="syl-car-slide"><img src="assets/reverso.webp" alt="Tu Carta del Día" loading="lazy"><div class="body"><h3>☀️ Tu Carta del Día</h3><p>Tu carta de hoy: la energía que te acompaña.</p><a class="btn btn-gold" href="carta-del-dia.html">Entrar</a></div></div>
+    </div>
+    <button class="syl-car-arrow syl-car-prev" type="button" aria-label="Anterior">‹</button>
+    <button class="syl-car-arrow syl-car-next" type="button" aria-label="Siguiente">›</button>
+    </div><div class="syl-car-dots"></div>
+  </section>
+
 
   <!-- EXPERIENCIA INMERSIVA -->
   <div class="immersive" role="group" aria-label="Experiencia inmersiva">
@@ -3886,5 +3922,21 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 }catch(e){}})();</script>
 
 <script src="assets/syl-player.js?v=57"></script>
+
+<script>
+/* SYL-CARRUSEL · como el de Inovation Store: auto 4 s, flechas, puntos, swipe, clic abre el enlace */
+(function(){var c=document.getElementById('syl-carrusel');if(!c)return;
+var t=c.querySelector('.syl-car-track'),slides=t.children,n=slides.length,i=0,dots=c.querySelector('.syl-car-dots'),timer,swiped=false;
+for(var k=0;k<n;k++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ir a la diapositiva '+(k+1));(function(j){b.addEventListener('click',function(){go(j);reset();});})(k);dots.appendChild(b);}
+function go(j){i=(j+n)%n;t.style.transform='translateX('+(-i*100)+'%)';var ds=dots.querySelectorAll('button');for(var x=0;x<ds.length;x++){ds[x].classList.toggle('on',x===i);}}
+function reset(){clearInterval(timer);timer=setInterval(function(){go(i+1);},4000);}
+c.querySelector('.syl-car-prev').addEventListener('click',function(){go(i-1);reset();});
+c.querySelector('.syl-car-next').addEventListener('click',function(){go(i+1);reset();});
+for(var s=0;s<n;s++){slides[s].addEventListener('click',function(){if(swiped)return;var a=this.querySelector('a.btn');if(a)location.href=a.getAttribute('href');});}
+var x0=null;c.querySelector('.syl-car-view').addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+c.querySelector('.syl-car-view').addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){swiped=true;setTimeout(function(){swiped=false;},300);go(i+(dx<0?1:-1));reset();}x0=null;},{passive:true});
+go(0);reset();})();
+</script>
+
 </body>
 </html>
