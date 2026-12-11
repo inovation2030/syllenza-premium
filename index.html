@@ -1136,8 +1136,8 @@ body.syl-fan-full .syl-bot-btn,body.syl-fan-full .syl-bot,body.syl-cruz-full .sy
 .syl-car-arrow{position:absolute;top:120px;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid var(--gold,#fca611);background:rgba(5,7,15,.85);color:var(--gold-2,#fbc642);font-family:"Cinzel Decorative","Cinzel",serif;font-size:24px;line-height:1;cursor:pointer;z-index:2}
 .syl-car-prev{left:8px}
 .syl-car-next{right:8px}
-.syl-car-dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
-.syl-car-dots button{width:10px;height:10px;border-radius:50%;border:1px solid var(--gold,#fca611);background:transparent;padding:0;cursor:pointer}
+.syl-car-dots{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:12px}
+.syl-car-dots button{width:10px;height:10px;min-width:10px;min-height:10px;flex:0 0 auto;box-sizing:border-box;border-radius:50%;border:1px solid var(--gold,#fca611);background:transparent;padding:0;margin:0;line-height:0;font-size:0;cursor:pointer}
 .syl-car-dots button.on{background:var(--gold,#fca611)}
 @media(max-width:620px){.syl-car-slide img{height:200px}.syl-car-arrow{top:100px}}
 @media (prefers-reduced-motion: reduce){.syl-car-track{transition:none}}
