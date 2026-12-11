@@ -367,7 +367,9 @@
 #view-pick.syl-dealing .syl-deal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;flex:1 1 auto;min-height:340px;padding:10px 0;transition:opacity .35s ease}
 #view-pick.syl-dealing.syl-deal-done .syl-deal{opacity:0}
 .syl-deal-text{font-family:"Cinzel Decorative","Cinzel",serif;font-weight:700;font-size:clamp(19px,3.4vw,26px);letter-spacing:.14em;text-align:center;color:var(--gold-pale,#fcda59);margin:0;text-shadow:1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
-.syl-deal-hechicera{width:132px;height:132px;object-fit:cover;object-position:center 30%;border-radius:50%;border:3px solid var(--gold,#fca611);box-shadow:0 0 0 3px rgba(252,166,17,.35),0 12px 30px rgba(0,0,0,.7),0 0 30px rgba(252,166,17,.3);display:block}
+.syl-deal-video{width:min(300px,72vw);aspect-ratio:9/16;max-height:480px;object-fit:cover;border-radius:14px;border:2px solid var(--gold,#fca611);box-shadow:0 14px 30px rgba(0,0,0,.7),0 0 26px rgba(252,166,17,.25);display:block;background:#050307}
+.syl-deal-fallback{display:none}
+.syl-deal-fallback.on{display:flex;flex-direction:column;align-items:center;gap:16px}
 .syl-deal-deck{width:74px;aspect-ratio:2/3.1;animation:syl-deal-deck .9s ease-in-out}
 .syl-deal-deck img,.syl-deal-card img{width:100%;height:100%;object-fit:cover;border-radius:10px;border:2px solid var(--gold,#fca611);box-shadow:0 14px 30px rgba(0,0,0,.7),0 0 22px rgba(252,166,17,.25);display:block}
 @keyframes syl-deal-deck{0%{transform:rotate(0)}20%{transform:rotate(-2.5deg) translateX(-3px)}40%{transform:rotate(2.5deg) translateX(3px)}60%{transform:rotate(-1.5deg) translateX(2px)}100%{transform:rotate(0)}}
@@ -1454,19 +1456,21 @@ body.syl-cosmico .cosmic-picker.active{display:block}
     </div>
     <p class="foto2-orn" aria-hidden="true">☾ ☾ ☾&nbsp;&nbsp;✦&nbsp;&nbsp;☽ ☽ ☽</p>
     <h3 class="fan-title">Selecciona tu carta</h3>
-    <!-- SYL_DEAL · reparto de la hechicera antes de elegir (solo se muestra durante el reparto) -->
+    <!-- SYL_DEAL · la hechicera baraja y reparte en VIDEO REAL (el clip del reel de Tu Carta del Día) antes de elegir; si el video no carga, cae al reparto CSS del mazo -->
     <div class="syl-deal" id="syl-deal" aria-hidden="true">
-      <img class="syl-deal-hechicera" src="assets/hechicera.webp" alt="Syllenza">
       <p class="syl-deal-text">✦ Syllenza reparte tus cartas ✦</p>
-      <div class="syl-deal-deck"><img src="assets/reverso.webp" alt=""></div>
-      <div class="syl-deal-row">
-        <span class="syl-deal-card" style="--i:0"><img src="assets/reverso.webp" alt=""></span>
-        <span class="syl-deal-card" style="--i:1"><img src="assets/reverso.webp" alt=""></span>
-        <span class="syl-deal-card" style="--i:2"><img src="assets/reverso.webp" alt=""></span>
-        <span class="syl-deal-card" style="--i:3"><img src="assets/reverso.webp" alt=""></span>
-        <span class="syl-deal-card" style="--i:4"><img src="assets/reverso.webp" alt=""></span>
-        <span class="syl-deal-card" style="--i:5"><img src="assets/reverso.webp" alt=""></span>
-        <span class="syl-deal-card" style="--i:6"><img src="assets/reverso.webp" alt=""></span>
+      <video class="syl-deal-video" id="syl-deal-video" src="assets/hechicera-baraja.mp4" muted playsinline preload="auto" aria-label="Syllenza baraja y reparte tus cartas"></video>
+      <div class="syl-deal-fallback" id="syl-deal-fallback">
+        <div class="syl-deal-deck"><img src="assets/reverso.webp" alt=""></div>
+        <div class="syl-deal-row">
+          <span class="syl-deal-card" style="--i:0"><img src="assets/reverso.webp" alt=""></span>
+          <span class="syl-deal-card" style="--i:1"><img src="assets/reverso.webp" alt=""></span>
+          <span class="syl-deal-card" style="--i:2"><img src="assets/reverso.webp" alt=""></span>
+          <span class="syl-deal-card" style="--i:3"><img src="assets/reverso.webp" alt=""></span>
+          <span class="syl-deal-card" style="--i:4"><img src="assets/reverso.webp" alt=""></span>
+          <span class="syl-deal-card" style="--i:5"><img src="assets/reverso.webp" alt=""></span>
+          <span class="syl-deal-card" style="--i:6"><img src="assets/reverso.webp" alt=""></span>
+        </div>
       </div>
     </div>
     <div class="fan-pick" id="fan-pick" role="group" aria-label="Abanico de cartas boca abajo"></div>
@@ -1505,6 +1509,7 @@ body.syl-cosmico .cosmic-picker.active{display:block}
     <div class="btn-row">
       <button class="btn btn-pink btn-getcard" id="btn-pick-draw" type="button">GET A CARD</button>
       <button class="btn btn-ghost" id="btn-pick-back" type="button">↺ Nuevas cartas</button>
+      <button class="btn btn-gold" id="btn-deal-replay" type="button">✦ Ver a Syllenza repartir ✦</button>
     </div>
   <a class="syl-wa-btn-pick" href="https://wa.me/message/G76BWHN2D5REP1" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></section>
 
@@ -2964,20 +2969,51 @@ function enterPick(){
   var bd=$("btn-pick-draw");if(bd)bd.disabled=false;
   if(sc)sc.disabled=false;
   show("view-pick");
-  /* SYL_DEAL · reparto antes de elegir: las cartas salen del mazo una por
-     una y se colocan boca abajo sobre la mesa; al terminar aparece el
-     abanico para elegir, exactamente como antes. Solo la primera vez por
-     carga de la página; con movimiento reducido se va directo al abanico. */
+  /* SYL_DEAL · reparto en VIDEO REAL antes de elegir: la hechicera baraja
+     y reparte en el video; al terminar aparece el abanico para elegir,
+     exactamente como antes. Solo la primera vez por carga de la página;
+     con movimiento reducido se va directo al abanico. El botón
+     «Ver a Syllenza repartir» lo repite cuando se quiera. */
   if(!state._dealShown){
     state._dealShown=true;
-    var _red=false;try{_red=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
-    var _vp=$("view-pick");
-    if(!_red&&_vp){
-      _vp.classList.add("syl-dealing");
-      setTimeout(function(){try{var v=$("view-pick");if(v)v.classList.add("syl-deal-done");}catch(e){}},3100);
-      setTimeout(function(){try{var v=$("view-pick");if(v){v.classList.remove("syl-dealing");v.classList.remove("syl-deal-done");}}catch(e){}},3500);
-    }
+    sylDealPlay();
   }
+}
+/* SYL_DEAL · reparto en VIDEO REAL antes de elegir (también se puede
+   repetir con el botón «Ver a Syllenza repartir»): la hechicera baraja y
+   reparte 3 cartas, el clip del reel de Tu Carta del Día; al terminar el
+   video aparece el abanico para elegir. Si el video no carga, cae al
+   reparto CSS con el mazo. No toca la elección ni el mazo. */
+function sylDealPlay(){
+  try{
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    var v=$("view-pick");if(!v)return;
+    if(v.classList.contains("syl-dealing"))return;
+    if(window._sylDealT1)clearTimeout(window._sylDealT1);
+    if(window._sylDealT2)clearTimeout(window._sylDealT2);
+    if(window._sylDealT3)clearTimeout(window._sylDealT3);
+    v.classList.remove("syl-dealing");v.classList.remove("syl-deal-done");
+    void v.offsetWidth;
+    v.classList.add("syl-dealing");
+    var done=false;
+    var finish=function(){ if(done)return; done=true;
+      try{var x=$("view-pick");if(x)x.classList.add("syl-deal-done");}catch(e){}
+      window._sylDealT2=setTimeout(function(){try{var y=$("view-pick");if(y){y.classList.remove("syl-dealing");y.classList.remove("syl-deal-done");}}catch(e){}},400);
+    };
+    var vid=$("syl-deal-video"), fb=$("syl-deal-fallback");
+    if(vid&&fb&&!window._sylDealVideoBad){
+      fb.classList.remove("on"); vid.style.display="block";
+      try{vid.currentTime=0;}catch(e){}
+      var p=null; try{p=vid.play();}catch(e){p=null;}
+      if(p&&p.catch)p.catch(function(){});
+      vid.onended=function(){finish();};
+      window._sylDealT3=setTimeout(finish,8500);
+    }else{
+      if(fb)fb.classList.add("on");
+      if(vid)vid.style.display="none";
+      window._sylDealT1=setTimeout(finish,3100);
+    }
+  }catch(e){}
 }
 function pickOne(fanIdx){
   if(!state._pickPool||!state._picked){toast("Primero completa tus datos y baraja.");return;}
@@ -3112,6 +3148,8 @@ function openResultTab(html){
   return writeTab(w,html)?w:null;
 }
 if($("btn-to-draw"))$("btn-to-draw").addEventListener("click",function(){try{if(window._sylAutoT2){clearTimeout(window._sylAutoT2);window._sylAutoT2=null;}}catch(e){}if(state.mode==="completa"){enterResult();}else{enterPick();}});
+if($("btn-deal-replay"))$("btn-deal-replay").addEventListener("click",function(){try{sylDealPlay();}catch(e){}});
+if($("syl-deal-video"))$("syl-deal-video").addEventListener("error",function(){window._sylDealVideoBad=true;});
 if($("btn-draw"))$("btn-draw").addEventListener("click",function(){
   if(!state.deck){toast("Primero baraja el mazo en el paso 2.");show("view-shuffle");return;}
   if(state.mode!=="completa"){enterPick();return;}
