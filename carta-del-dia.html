@@ -367,7 +367,7 @@
 #view-pick.syl-dealing .syl-deal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;flex:1 1 auto;min-height:340px;padding:10px 0;transition:opacity .35s ease}
 #view-pick.syl-dealing.syl-deal-done .syl-deal{opacity:0}
 .syl-deal-text{font-family:"Cinzel Decorative","Cinzel",serif;font-weight:700;font-size:clamp(19px,3.4vw,26px);letter-spacing:.14em;text-align:center;color:var(--gold-pale,#fcda59);margin:0;text-shadow:1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
-.syl-deal-video{width:min(300px,72vw);aspect-ratio:9/16;max-height:480px;object-fit:cover;border-radius:14px;border:2px solid var(--gold,#fca611);box-shadow:0 14px 30px rgba(0,0,0,.7),0 0 26px rgba(252,166,17,.25);display:block;background:#050307}
+.syl-deal-video{width:min(360px,84vw);aspect-ratio:9/16;max-height:560px;object-fit:cover;border-radius:14px;border:2px solid var(--gold,#fca611);box-shadow:0 14px 30px rgba(0,0,0,.7),0 0 26px rgba(252,166,17,.25);display:block;background:#050307}
 .syl-deal-fallback{display:none}
 .syl-deal-fallback.on{display:flex;flex-direction:column;align-items:center;gap:16px}
 .syl-deal-deck{width:74px;aspect-ratio:2/3.1;animation:syl-deal-deck .9s ease-in-out}
@@ -2982,8 +2982,10 @@ function enterPick(){
 /* SYL_DEAL · reparto en VIDEO REAL antes de elegir (también se puede
    repetir con el botón «Ver a Syllenza repartir»): la hechicera baraja y
    reparte 3 cartas, el clip del reel de Tu Carta del Día; al terminar el
-   video aparece el abanico para elegir. Si el video no carga, cae al
-   reparto CSS con el mazo. No toca la elección ni el mazo. */
+   video aparece el abanico para elegir. El video manda: la escena NO se
+   esconde por tiempo fijo, solo cuando el video TERMINA de reproducirse;
+   si el video no arranca o falla, cae al reparto CSS con el mazo para que
+   el reparto SIEMPRE se vea. No toca la elección ni el mazo. */
 function sylDealPlay(){
   try{
     if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -2992,26 +2994,41 @@ function sylDealPlay(){
     if(window._sylDealT1)clearTimeout(window._sylDealT1);
     if(window._sylDealT2)clearTimeout(window._sylDealT2);
     if(window._sylDealT3)clearTimeout(window._sylDealT3);
+    if(window._sylDealT4)clearTimeout(window._sylDealT4);
     v.classList.remove("syl-dealing");v.classList.remove("syl-deal-done");
     void v.offsetWidth;
     v.classList.add("syl-dealing");
-    var done=false;
+    try{var _d=$("syl-deal");if(_d&&_d.scrollIntoView)_d.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}
+    var done=false, started=false;
     var finish=function(){ if(done)return; done=true;
+      if(window._sylDealT3)clearTimeout(window._sylDealT3);
+      if(window._sylDealT4)clearTimeout(window._sylDealT4);
       try{var x=$("view-pick");if(x)x.classList.add("syl-deal-done");}catch(e){}
       window._sylDealT2=setTimeout(function(){try{var y=$("view-pick");if(y){y.classList.remove("syl-dealing");y.classList.remove("syl-deal-done");}}catch(e){}},400);
     };
     var vid=$("syl-deal-video"), fb=$("syl-deal-fallback");
-    if(vid&&fb&&!window._sylDealVideoBad){
-      fb.classList.remove("on"); vid.style.display="block";
-      try{vid.currentTime=0;}catch(e){}
-      var p=null; try{p=vid.play();}catch(e){p=null;}
-      if(p&&p.catch)p.catch(function(){});
-      vid.onended=function(){finish();};
-      window._sylDealT3=setTimeout(finish,8500);
-    }else{
+    var cssFallback=function(){
+      if(done)return;
       if(fb)fb.classList.add("on");
       if(vid)vid.style.display="none";
       window._sylDealT1=setTimeout(finish,3100);
+    };
+    if(vid&&fb&&!window._sylDealVideoBad){
+      fb.classList.remove("on"); vid.style.display="block";
+      vid.onended=null; vid.onerror=null; vid.onplaying=null;
+      vid.onerror=function(){window._sylDealVideoBad=true;cssFallback();};
+      vid.onplaying=function(){started=true;if(window._sylDealT3)clearTimeout(window._sylDealT3);};
+      vid.onended=function(){finish();};
+      try{vid.load();}catch(e){}
+      try{vid.currentTime=0;}catch(e){}
+      var p=null; try{p=vid.play();}catch(e){p=null;}
+      if(p&&p.catch)p.catch(function(){cssFallback();});
+      /* Si el video no arranca en 10 s (conexión lenta), reparto CSS para
+         que el reparto se vea; tope absoluto 25 s para no atascar la página. */
+      window._sylDealT3=setTimeout(function(){if(!started&&!done)cssFallback();},10000);
+      window._sylDealT4=setTimeout(function(){if(!done)finish();},25000);
+    }else{
+      cssFallback();
     }
   }catch(e){}
 }
