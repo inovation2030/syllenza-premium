@@ -48,15 +48,36 @@ ul{padding-left:22px}li{margin:6px 0}
 <p class="lead">Tarot, runas y numerología explicados con verdad.</p>
 <div class="ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3625482133841195" data-ad-slot="2530875003" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
 <p>Artículos originales de Syllenza para entender el tarot, las runas y la numerología con calma y sin humo. Lee, y cuando quieras, tu lectura gratis te espera.</p><div class="card"><h2>Significado de los Arcanos Mayores</h2><p>Las 22 cartas que cuentan la historia grande: el viaje de El Loco a El Mundo y lo que dicen de verdad La Muerte, La Torre y El Diablo.</p><a class="more" href="significado-arcanos-mayores.html">Leer artículo ✦</a></div><div class="card"><h2>Cómo funciona una tirada de tarot</h2><p>La pregunta, el barajar, las posiciones y la interpretación: qué pasa de verdad cuando te lees las cartas.</p><a class="more" href="como-funciona-una-tirada-de-tarot.html">Leer artículo ✦</a></div><div class="card"><h2>Cómo hacer buenas preguntas al tarot</h2><p>Una buena pregunta vale más que diez cartas. Ejemplos prácticos para amor, trabajo y dinero.</p><a class="more" href="como-hacer-buenas-preguntas-al-tarot.html">Leer artículo ✦</a></div><div class="card"><h2>Guía de runas y su significado</h2><p>Las 24 runas del Futhark antiguo, la runa del día y cómo se complementan runas y tarot.</p><a class="more" href="guia-runas-significado.html">Leer artículo ✦</a></div><div class="card"><h2>Numerología: tu número de destino</h2><p>Calcula tu número con tu fecha de nacimiento y descubre qué dice de tu camino y de tu año personal.</p><a class="more" href="numerologia-numero-de-destino.html">Leer artículo ✦</a></div>
-<div class="cta"><h2>Tu lectura gratis te espera</h2>
+<div class="card"><h2>Significado de las cartas del tarot</h2><p>Carta por carta: amor, trabajo y dinero, al derecho e invertida. Nuevas cartas cada semana.</p><a class="more" href="tarot/index.html">Ver las cartas ✦</a></div><div class="cta"><h2>Tu lectura gratis te espera</h2>
 <p>Empieza con tu Carta del Día o una tirada de Pasado, Presente y Futuro, sin costo.</p>
 <a class="btn" href="carta-del-dia.html">Carta del Día gratis</a>
 <a class="btn ghost" href="pasado-presente-futuro.html">Tirada de 3 cartas</a></div>
 </main>
 <footer>
 <p>✦ SYLLENZA ✦<br>Tu destino te espera, siempre con la verdad<br>
-<a href="https://www.syllenza.com">www.syllenza.com</a> · <a href="articulos.html">Artículos</a> · <a href="privacidad.html">Aviso de Privacidad</a></p>
+<a href="https://www.syllenza.com">www.syllenza.com</a> · <a href="articulos.html">Artículos</a> · <a href="acerca-de.html">Acerca de</a> · <a href="terminos.html">Términos</a> · <a href="cookies.html">Cookies</a> · <a href="privacidad.html">Aviso de Privacidad</a></p>
 <p>Contenido con fines interpretativos y de entretenimiento. Ninguna lectura sustituye el consejo médico, legal o financiero de un profesional.</p>
 </footer>
+<script>
+(function(){
+ try{ if(localStorage.getItem('syl-cookies')) return; }catch(e){}
+ var lang=(document.documentElement.lang||'es').slice(0,2);
+ var T={es:{t:'Usamos cookies propias y de terceros (incluidos anuncios de Google) para mejorar tu experiencia. Puedes aceptarlas o rechazarlas.',a:'Aceptar',r:'Rechazar',m:'Más información'},
+ en:{t:'We use first-party and third-party cookies (including Google ads) to improve your experience. You can accept or reject them.',a:'Accept',r:'Reject',m:'Learn more'},
+ de:{t:'Wir verwenden eigene Cookies und Cookies von Drittanbietern (einschließlich Google-Anzeigen), um Ihr Erlebnis zu verbessern. Sie können sie akzeptieren oder ablehnen.',a:'Akzeptieren',r:'Ablehnen',m:'Mehr erfahren'}}[lang]||null;
+ if(!T) T={t:'Usamos cookies propias y de terceros (incluidos anuncios de Google) para mejorar tu experiencia.',a:'Aceptar',r:'Rechazar',m:'Más información'};
+ var base=location.pathname.indexOf('/tarot/')>-1||location.pathname.indexOf('/signos/')>-1||location.pathname.indexOf('/suenos/')>-1?'../':'';
+ var d=document.createElement('div');
+ d.setAttribute('role','dialog'); d.setAttribute('aria-label','Cookies');
+ d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0d0812;border:1px solid #fca611;border-radius:14px;padding:16px 18px;color:#f3e9d2;font-family:Georgia,serif;font-size:16px;line-height:1.5;box-shadow:0 8px 30px rgba(0,0,0,.6);max-width:760px;margin:0 auto';
+ d.innerHTML='<p style="margin:0 0 12px">'+T.t+' <a href="'+base+'cookies.html" style="color:#fca611">'+T.m+'</a></p>'+
+ '<button id="syl-ck-a" style="background:#fca611;color:#050307;border:0;border-radius:999px;padding:10px 22px;font-weight:700;cursor:pointer;margin-right:10px">'+T.a+'</button>'+
+ '<button id="syl-ck-r" style="background:transparent;color:#fca611;border:1px solid #fca611;border-radius:999px;padding:10px 22px;cursor:pointer">'+T.r+'</button>';
+ document.body.appendChild(d);
+ function save(v){try{localStorage.setItem('syl-cookies',v);}catch(e){} d.remove();}
+ document.getElementById('syl-ck-a').onclick=function(){save('aceptadas');};
+ document.getElementById('syl-ck-r').onclick=function(){save('rechazadas');};
+})();
+</script>
 </body>
 </html>
